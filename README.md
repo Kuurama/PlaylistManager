@@ -1,42 +1,51 @@
-<img src="https://github.com/rithik-b/PlaylistManager/blob/master/PlaylistManager/Icons/Logo.png?raw=true" alt="Logo created by Interz" width="256" height="256">
+# <img src="PlaylistManager/Icons/Logo.png" width="40" alt=""> PlaylistManager
 
-# PlaylistManager
-Load, Create, Edit, Organize Playlists and Download their Songs in Beat Saber.
+Create and edit playlists in Beat Saber, download missing songs, and sync supported playlists. This fork adds folders and adjustable columns to the song selection grid.
 
-## Features
-- View Playlists
-	- View songs
-	- View metadata such as title, author, description and cover image
-	- View suggested difficulties
-- Edit Playlists
-	- Add custom songs and OST songs to playlists (along with specific difficulties)
-	- Remove songs from playlists
-	- Edit the title, author and cover image
-- Manage Playlists
-	- Create playlists
-	- Delete playlists
-	- Create folders to store playlists in
-	- Delete folders
-- Download missing songs in playlists
-- Sync some playlists with the internet (example map pools)
+## Download and install
 
-## Download
-Download the latest version of the mod (v1.6.4) [here](https://github.com/rithik-b/PlaylistManager/releases/tag/1.6.4 "here").
-To install, move the dll to your Plugins folder.
+1. [Download the latest release](https://github.com/Kuurama/PlaylistManager/releases/latest). Choose the ZIP for your Beat Saber version.
+2. Install BSIPA, SongCore, BeatSaverSharp, BeatSaberMarkupLanguage (BSML), SiraUtil and their dependencies for your game version.
+3. Extract the ZIP into your Beat Saber folder so that `Plugins` and `Libs` merge with the existing folders. The ZIP includes BeatSaberPlaylistsLib.
 
-**SongCore**, **BeatSaverSharp**, **BeatSaberMarkupLanguage (BSML)**, **SiraUtil** and **BeatSaberPlaylistsLib** are required for this mod, so please download the latest version from ModAssistant.
+## Folders and covers
 
-## Usage instructions
-To view instructions on how to access all the features of the mod, [click here.](https://github.com/rithik-b/PlaylistManager/blob/master/Guides/GettingStarted.md)
+Select a folder to see its playlists. Use **Back** to go up one level. The grid stays open until you point outside it.
 
-## Issues and Support
-If you encounter any issues with this mod, DM me on Discord PixelBoom#0001 or file an Issue on GitHub and I'll fix it as soon as I can For support with the mod, DM me or ask a question on the #pc-help channel on the BSMG discord
+For a custom folder icon, save an image as `cover.png` inside the folder. For example, use `Playlists/Jumps/cover.png` for **Jumps**.
 
-## Contribution
-If you're a developer and would like to contribute to this mod, your contributions are welcome! Just submit a PR and I will take a look at it.
+<img src="img/folderCovers.png" width="56.9%" alt="Back arrow and custom covers for the Jumps, Misc, Streams and Tech folders">
+<img src="img/playlistGrid.png" width="40.6%" alt="Numbered playlists inside the Jumps folder with the first playlist highlighted">
 
-## Special Thanks
-Huge thanks for both Auros and Zingabopp for their co-operation as well as their contribution to this mod.
-Auros helped me do a full plugin rewrite with Zenject, allowing for a more optimized mod and Zingabopp created the BeatSaberPlaylistsLib library, which is what I depend on with this mod.
+### Create and delete
 
-![Screenshot](https://github.com/rithik-b/PlaylistManager/blob/master/img/screenshot.png?raw=true)
+Select **+**, choose **Playlist** or **Folder**, then enter a name.
+
+Open a folder and select the trash icon. **Delete Folder** removes the folder and all its contents.
+
+<img src="img/createMenu.png" width="53.1%" alt="The plus menu with Playlist and Folder options">
+<img src="img/deleteFolder.png" width="44.4%" alt="Confirmation to delete the Jumps folder and its contents or cancel">
+
+## Playlist columns
+
+Select the list icon beside the trash icon to open the **PlaylistManager Menu**. Set **Playlist Columns** below the maximum to scroll vertically through large collections. The example shows five columns.
+
+<img src="img/playlistColumns.png" width="55.5%" alt="PlaylistManager settings with Playlist Columns set to 5">
+<img src="img/scrollingGrid.png" width="42%" alt="Five columns of playlists with a vertical scrollbar on the right">
+
+## Editing playlists
+
+* Add custom songs or songs from the original soundtrack and choose specific difficulties.
+* Remove individual songs or delete a playlist.
+* View the song list, suggested difficulties and playlist description.
+* Change the title, author or cover image.
+
+The [original guide](Guides/GettingStarted.md) shows how to edit playlists. Its screenshots show an older version of the folder controls.
+
+## Support and contributions
+
+For help with Beat Saber mods on PC, ask in the BSMG Discord. Pull requests are welcome.
+
+## Credits
+
+PixelBoom created PlaylistManager. Auros helped rewrite the mod with Zenject, Zingabopp created BeatSaberPlaylistsLib, and Interz designed the logo.
