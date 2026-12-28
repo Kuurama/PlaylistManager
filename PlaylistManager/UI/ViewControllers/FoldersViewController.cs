@@ -572,7 +572,7 @@ namespace PlaylistManager.UI
 
                 // SetData also refreshes the optional name overlay when a cover.png has
                 // just finished loading (or disappeared and the fallback icon is restored).
-                cell.SetData(refreshedFolder, false, false, true);
+                cell.SetData(refreshedFolder, GameplayType.BeatSaber, false, false, true);
             }
         }
 

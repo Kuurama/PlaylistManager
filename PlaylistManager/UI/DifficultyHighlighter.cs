@@ -58,6 +58,9 @@ namespace PlaylistManager.UI
             }
         }
 
+        private string SelectedCharacteristicName =>
+            _beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.SerializedName();
+
         private void HighlightDifficultiesForSelectedCharacteristic()
         {
             var difficultyCells = _beatmapDifficultySegmentedControl.cells;
@@ -74,20 +77,19 @@ namespace PlaylistManager.UI
                 }
             }
 
-            if (_selectedPlaylistSong != null && _selectedPlaylistSong.Difficulties != null && _selectedPlaylistSong.Difficulties.Count != 0)
-            {
-                var difficultiesToHighlight = _selectedPlaylistSong.Difficulties.FindAll(difficulty => difficulty.Characteristic.Equals(_beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.serializedName, StringComparison.OrdinalIgnoreCase));
-                var availaibleDifficulties = _beatmapDifficultySegmentedControlController._difficulties;
+            if (_selectedPlaylistSong?.Difficulties is not { Count: > 0 } difficulties)
+                return;
 
-                foreach (var difficulty in difficultiesToHighlight)
-                {
-                    if (availaibleDifficulties.Contains(difficulty.BeatmapDifficulty))
-                    {
-                        var cellToHighlight = difficultyCells[_beatmapDifficultySegmentedControlController.GetClosestDifficultyIndex(difficulty.BeatmapDifficulty)];
-                        var textToHighlight = cellToHighlight.GetComponentInChildren<CurvedTextMeshPro>();
-                        textToHighlight.faceColor = highlightColor;
-                    }
-                }
+            var characteristic = SelectedCharacteristicName;
+            var availableDifficulties = _beatmapDifficultySegmentedControlController._difficulties;
+            foreach (var difficulty in difficulties)
+            {
+                if (!string.Equals(difficulty.Characteristic, characteristic, StringComparison.OrdinalIgnoreCase)
+                    || !availableDifficulties.Contains(difficulty.BeatmapDifficulty))
+                    continue;
+
+                var index = _beatmapDifficultySegmentedControlController.GetClosestDifficultyIndex(difficulty.BeatmapDifficulty);
+                difficultyCells[index].GetComponentInChildren<CurvedTextMeshPro>().faceColor = highlightColor;
             }
         }
 
@@ -113,7 +115,7 @@ namespace PlaylistManager.UI
                     }
                     var difficulty = new Difficulty();
                     difficulty.BeatmapDifficulty = _beatmapDifficultySegmentedControlController.selectedDifficulty;
-                    difficulty.Characteristic = _beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.serializedName;
+                    difficulty.Characteristic = SelectedCharacteristicName;
                     _selectedPlaylistSong.AddDifficulty(difficulty);
 
                     var cellToHighlight = difficultyCells[_beatmapDifficultySegmentedControlController.GetClosestDifficultyIndex(_beatmapDifficultySegmentedControlController.selectedDifficulty)];
@@ -144,11 +146,18 @@ namespace PlaylistManager.UI
         {
             get
             {
-                if (_selectedPlaylistSong != null && _selectedPlaylistSong.Difficulties != null && _selectedPlaylistSong.Difficulties.Count != 0)
+                if (_selectedPlaylistSong?.Difficulties is not { Count: > 0 } difficulties)
+                    return false;
+
+                var characteristic = SelectedCharacteristicName;
+                var selectedDifficulty = _beatmapDifficultySegmentedControlController.selectedDifficulty;
+                foreach (var difficulty in difficulties)
                 {
-                    var difficulties = _selectedPlaylistSong.Difficulties.FindAll(difficulty => difficulty.Characteristic.Equals(_beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.serializedName, StringComparison.OrdinalIgnoreCase));
-                    return difficulties.Select(d => d.BeatmapDifficulty).Contains(_beatmapDifficultySegmentedControlController.selectedDifficulty);
+                    if (difficulty.BeatmapDifficulty == selectedDifficulty
+                        && string.Equals(difficulty.Characteristic, characteristic, StringComparison.OrdinalIgnoreCase))
+                        return true;
                 }
+
                 return false;
             }
         }
