@@ -12,6 +12,7 @@ namespace PlaylistManager.AffinityPatches
     internal sealed class FolderNavigationPatches : IAffinity
     {
         private readonly FoldersViewController foldersViewController;
+        private AnnotatedBeatmapLevelCollectionsGridViewAnimator _openingFolder;
 
         public FolderNavigationPatches(FoldersViewController foldersViewController)
         {
@@ -73,16 +74,31 @@ namespace PlaylistManager.AffinityPatches
             // inherit its expanded content offset.
             __instance.CloseLevelCollection(false);
 
-            var folderOpened = foldersViewController.TryOpenFolder(folderLevelPack);
-            if (folderOpened)
+            if (!foldersViewController.TryOpenFolder(folderLevelPack))
+                return true;
+
+            // Rebuilding the grid reuses cells under a stationary pointer. Restore the new
+            // viewport before the next raycast so it never hits the UI behind a collapsed row.
+            _openingFolder = __instance._animator;
+            try
             {
-                // The grid is rebuilt beneath a pointer that has not moved, so Unity
-                // does not emit another pointer-enter event for the replacement cells.
-                // Replay the native path to keep the new folder hovered automatically.
                 __instance.OnPointerEnter(null);
             }
+            finally
+            {
+                _openingFolder = null;
+            }
 
-            return !folderOpened;
+            return false;
+        }
+
+        [AffinityPatch(typeof(AnnotatedBeatmapLevelCollectionsGridViewAnimator),
+            nameof(AnnotatedBeatmapLevelCollectionsGridViewAnimator.AnimateOpen))]
+        [AffinityPrefix]
+        private void OpenFolderImmediately(AnnotatedBeatmapLevelCollectionsGridViewAnimator __instance, ref bool animated)
+        {
+            if (ReferenceEquals(_openingFolder, __instance))
+                animated = false;
         }
 
         [AffinityPatch(typeof(AnnotatedBeatmapLevelCollectionsViewController), "get_selectedAnnotatedBeatmapLevelPack")]

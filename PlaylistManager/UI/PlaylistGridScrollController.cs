@@ -3,7 +3,6 @@ using BeatSaberMarkupLanguage;
 using BeatSaberMarkupLanguage.Attributes;
 using HMUI;
 using PlaylistManager.AffinityPatches;
-using PlaylistManager.Utilities;
 using SiraUtil.Affinity;
 using UnityEngine;
 using UnityEngine.UI;
@@ -29,7 +28,7 @@ namespace PlaylistManager.UI
 
         private readonly AnnotatedBeatmapLevelCollectionsViewController _viewController;
         private readonly AnnotatedBeatmapLevelCollectionsUIPatches _gridPatches;
-        private readonly IVRPlatformHelper _platformHelper;
+        private readonly DiContainer _container;
         private readonly BSMLParser _bsmlParser;
 
         private AnnotatedBeatmapLevelCollectionsGridView _gridView;
@@ -52,12 +51,12 @@ namespace PlaylistManager.UI
         internal PlaylistGridScrollController(
             AnnotatedBeatmapLevelCollectionsViewController viewController,
             AnnotatedBeatmapLevelCollectionsUIPatches gridPatches,
-            IVRPlatformHelper platformHelper,
+            DiContainer container,
             BSMLParser bsmlParser)
         {
             _viewController = viewController;
             _gridPatches = gridPatches;
-            _platformHelper = platformHelper;
+            _container = container;
             _bsmlParser = bsmlParser;
         }
 
@@ -161,11 +160,8 @@ namespace PlaylistManager.UI
                 gridGameObject.AddComponent<EventSystemListener>();
             }
 
-            _gridScrollView = gridGameObject.AddComponent<PlaylistGridScrollView>();
+            _gridScrollView = _container.InstantiateComponent<PlaylistGridScrollView>(gridGameObject);
             _gridScrollView.Initialize(viewport, content, pageUpButton, pageDownButton, verticalScrollIndicator);
-
-            ScrollView scrollView = _gridScrollView;
-            Accessors.PlatformHelperAccessor(ref scrollView) = _platformHelper;
 
             gridGameObject.SetActive(true);
             _gridScrollView.enabled = false;

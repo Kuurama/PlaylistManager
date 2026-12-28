@@ -33,6 +33,7 @@ namespace PlaylistManager.Installers
             Container.BindInterfacesTo<LevelCollectionCellSetDataPatch>().AsSingle();
             Container.BindInterfacesAndSelfTo<AnnotatedBeatmapLevelCollectionsUIPatches>().AsSingle();
             Container.BindInterfacesTo<PlaylistGridScrollController>().AsSingle();
+            Container.BindInterfacesTo<PlaylistGridFocus>().AsSingle();
 
             Container.BindInterfacesTo<PlaylistUIManager>().AsSingle();
             Container.BindInterfacesAndSelfTo<PlaylistDataManager>().AsSingle();
