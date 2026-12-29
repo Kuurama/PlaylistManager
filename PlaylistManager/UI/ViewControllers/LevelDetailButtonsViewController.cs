@@ -2,6 +2,7 @@
 using BeatSaberMarkupLanguage.Attributes;
 using PlaylistManager.Interfaces;
 using Zenject;
+using TMPro;
 using BeatSaberPlaylistsLib.Types;
 using UnityEngine;
 using System.ComponentModel;
@@ -31,6 +32,10 @@ namespace PlaylistManager.UI
         private bool _addActive;
         private bool _isPlaylistSong;
         private bool selectedDifficultyHighlighted;
+        private string _songDescription = "";
+
+        [UIComponent("song-description-text")]
+        private TextMeshProUGUI songDescriptionText;
 
         [UIComponent("root")]
         private RectTransform rootTransform;
@@ -52,6 +57,9 @@ namespace PlaylistManager.UI
         {
             bsmlParser.Parse(BeatSaberMarkupLanguage.Utilities.GetResourceContent(pluginMetadata.Assembly, "PlaylistManager.UI.Views.LevelDetailButtonsView.bsml"), standardLevelDetailViewController._standardLevelDetailView.gameObject, this);
             rootTransform.transform.localScale *= 0.7f;
+            bsmlParser.Parse(BeatSaberMarkupLanguage.Utilities.GetResourceContent(pluginMetadata.Assembly, "PlaylistManager.UI.Views.SongDescriptionView.bsml"), standardLevelDetailViewController._standardLevelDetailView.gameObject, this);
+            // The description is display only and must never block clicks on the buttons underneath.
+            songDescriptionText.raycastTarget = false;
             AddActive = false;
             difficultyHighlighter.selectedDifficultyChanged += DifficultyHighlighter_selectedDifficultyChanged;
         }
@@ -176,9 +184,41 @@ namespace PlaylistManager.UI
             }
         }
 
+        #region Song Description
+
+        [UIValue("song-description")]
+        private string SongDescription
+        {
+            get => _songDescription;
+            set
+            {
+                _songDescription = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SongDescription)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasSongDescription)));
+            }
+        }
+
+        [UIValue("has-song-description")]
+        private bool HasSongDescription => !string.IsNullOrWhiteSpace(_songDescription);
+
+        // "description" is not part of the playlist schema, so BeatSaberPlaylistsLib keeps it in the song's custom data.
+        private static string GetSongDescription(BeatmapLevel beatmapLevel)
+        {
+            if (beatmapLevel is PlaylistLevel playlistLevel
+                && playlistLevel.playlistSong.TryGetCustomData("description", out var description))
+            {
+                return description?.ToString() ?? "";
+            }
+
+            return "";
+        }
+
+        #endregion
+
         public void BeatmapLevelUpdated(BeatmapLevel beatmapLevel)
         {
             selectedBeatmapLevel = beatmapLevel;
+            SongDescription = GetSongDescription(beatmapLevel);
             if (beatmapLevel.levelID.EndsWith(" WIP", StringComparison.Ordinal))
             {
                 AddActive = false;

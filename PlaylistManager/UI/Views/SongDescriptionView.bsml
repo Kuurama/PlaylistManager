@@ -1,0 +1,3 @@
+<vertical xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd' anchor-pos-y='-33' pref-width='70' active='~has-song-description'>
+	<text id='song-description-text' text='~song-description' align='Center' font-size='3.2' word-wrapping='true' italics='false' />
+</vertical>
